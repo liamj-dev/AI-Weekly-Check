@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Weekly Check-In — Submit{% endblock %}
+
+{% block content %}
+<h1>Weekly Check-In</h1>
+<form action="/submit" method="POST">
+
+    <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+    </div>
+
+    <div class="field">
+        <label for="department">Team / Department</label>
+        <input type="text" id="department" name="department" required>
+    </div>
+
+    <div class="field">
+        <label for="accomplishments">Weekly Accomplishments</label>
+        <textarea id="accomplishments" name="accomplishments" rows="4" required></textarea>
+    </div>
+
+    <div class="field">
+        <label for="goals">Goals for Upcoming Week</label>
+        <textarea id="goals" name="goals" rows="4" required></textarea>
+    </div>
+
+    <div class="field">
+        <label for="challenges">Major Challenges / Blockers</label>
+        <textarea id="challenges" name="challenges" rows="4" required></textarea>
+    </div>
+
+    <fieldset>
+        <legend>New Tool or Technology Evaluated This Week <span class="optional">(optional)</span></legend>
+
+        <div class="field">
+            <label for="tool_name">Tool / Tech Name</label>
+            <input type="text" id="tool_name" name="tool_name">
+        </div>
+
+        <div class="field">
+            <label for="tool_description">Short Description</label>
+            <textarea id="tool_description" name="tool_description" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+            <label for="tool_link">Link</label>
+            <input type="url" id="tool_link" name="tool_link" placeholder="https://...">
+        </div>
+
+        <div class="field">
+            <label for="tool_rating">Rating (1–5)</label>
+            <select id="tool_rating" name="tool_rating">
+                <option value="">-- Select --</option>
+                <option value="1">1 - Poor</option>
+                <option value="2">2 - Fair</option>
+                <option value="3">3 - Good</option>
+                <option value="4">4 - Very Good</option>
+                <option value="5">5 - Excellent</option>
+            </select>
+        </div>
+    </fieldset>
+
+    <button type="submit">Submit Check-In</button>
+</form>
+{% endblock %}

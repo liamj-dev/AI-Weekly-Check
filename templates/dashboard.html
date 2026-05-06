@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Weekly Check-In — Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Check-In Dashboard</h1>
+    <a href="/export/csv" class="btn-export">Export CSV</a>
+</div>
+
+{% if entries %}
+<p class="entry-count">{{ entries|length }} submission{{ 's' if entries|length != 1 }}</p>
+
+<div class="cards">
+{% for e in entries %}
+<div class="card">
+    <div class="card-header">
+        <span class="card-name">{{ e['name'] }}</span>
+        <span class="card-dept">{{ e['department'] }}</span>
+        <span class="card-date">{{ e['submitted_at'][:10] }}</span>
+    </div>
+
+    <div class="card-section">
+        <h3>Accomplishments</h3>
+        <p>{{ e['accomplishments'] }}</p>
+    </div>
+
+    <div class="card-section">
+        <h3>Goals for Next Week</h3>
+        <p>{{ e['goals'] }}</p>
+    </div>
+
+    <div class="card-section">
+        <h3>Challenges / Blockers</h3>
+        <p>{{ e['challenges'] }}</p>
+    </div>
+
+    {% if e['tool_name'] %}
+    <div class="card-section tool-section">
+        <h3>Tool Evaluated: {{ e['tool_name'] }}</h3>
+        {% if e['tool_description'] %}<p>{{ e['tool_description'] }}</p>{% endif %}
+        {% if e['tool_link'] %}<p><a href="{{ e['tool_link'] }}" target="_blank">{{ e['tool_link'] }}</a></p>{% endif %}
+        {% if e['tool_rating'] %}<p class="rating">Rating: {{ e['tool_rating'] }} / 5</p>{% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endfor %}
+</div>
+
+{% else %}
+<p class="empty">No check-ins yet. <a href="/">Submit the first one.</a></p>
+{% endif %}
+{% endblock %}
